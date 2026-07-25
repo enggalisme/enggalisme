@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio — [Nama Kamu] | Desainer Logo &amp; Identitas Visual</title>
+<meta name="description" content="Portofolio [Nama Kamu], desainer logo dan identitas visual.">
+
+<!--
+  CARA EDIT CEPAT
+  1. Ganti semua teks dalam tanda kurung siku [ ] — nama, deskripsi proyek, email, sosial media.
+  2. Ganti isi .work-swatch (blok warna di tiap kartu karya) dengan gambar proyek asli kalau sudah ada.
+     Contoh: <div class="work-swatch" style="background:none;">
+               <img src="nama-file.jpg" alt="Nama proyek" style="width:100%;height:100%;object-fit:cover;">
+             </div>
+  3. Ganti [email@kamu.com], [@instagram_kamu], [linkedin.com/in/kamu] di bagian Kontak & Footer.
+  4. Warna & font diatur di :root — ubah nilai hex di sana kalau mau ganti palet warna.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#1B1030;
+    --paper:#EDEAF7;
+    --white:#FBFAFF;
+    --yellow:#F5FF3D;
+    --magenta:#E8348B;
+    --coral:#FF6B4A;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'Space Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--font-body);background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+
+  a:focus-visible, button:focus-visible{outline:3px solid var(--magenta);outline-offset:3px;}
+
+  .eyebrow{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;}
+
+  /* NAV */
+  .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:1.15rem clamp(1.5rem,5vw,4rem);background:rgba(237,234,247,.85);backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(27,16,48,.08);}
+  .brand{display:flex;align-items:center;gap:.65rem;font-family:var(--font-display);font-weight:700;font-size:1.05rem;}
+  .nav-links{display:flex;gap:2.25rem;font-family:var(--font-mono);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;}
+  .nav-links a{position:relative;padding-bottom:3px;}
+  .nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--magenta);transition:width .25s ease;}
+  .nav-links a:hover::after{width:100%;}
+
+  /* HERO */
+  .hero{background:var(--ink);color:var(--white);padding:clamp(5rem,12vw,8rem) clamp(1.5rem,5vw,4rem) clamp(3.5rem,7vw,5.5rem);position:relative;}
+  .hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:center;max-width:1400px;margin:0 auto;}
+  .hero-eyebrow{color:var(--yellow);margin-bottom:1.5rem;display:inline-block;}
+  .hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.6rem,6.4vw,5.25rem);line-height:.98;letter-spacing:-.02em;margin-bottom:1.5rem;}
+  .hero h1 em{font-style:normal;color:var(--yellow);}
+  .hero .lead{font-size:clamp(1.05rem,1.6vw,1.2rem);max-width:38ch;color:rgba(251,250,255,.78);margin-bottom:2.25rem;}
+  .hero .lead strong{color:var(--white);}
+  .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;}
+
+  .btn{font-family:var(--font-mono);font-size:.83rem;text-transform:uppercase;letter-spacing:.07em;
+    padding:.9rem 1.75rem;border-radius:999px;display:inline-flex;align-items:center;gap:.5rem;
+    transition:transform .2s ease,background .2s ease,border-color .2s ease;cursor:pointer;border:none;}
+  .btn-primary{background:var(--yellow);color:var(--ink);font-weight:700;}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border:1.5px solid rgba(251,250,255,.35);color:var(--white);background:transparent;}
+  .btn-ghost:hover{border-color:var(--white);transform:translateY(-2px);}
+
+  /* mark cluster */
+  .mark-cluster{position:relative;height:300px;}
+  .mark-shape{position:absolute;opacity:0;transform:scale(.6);
+    animation:pop .6s cubic-bezier(.2,.8,.2,1) forwards;transition:transform .35s ease;}
+  .mark-shape:hover{transform:scale(1.12) rotate(6deg);}
+  @keyframes pop{to{opacity:1;transform:scale(1);}}
+  .m1{top:2%;left:8%;width:120px;height:120px;border-radius:50%;background:var(--yellow);animation-delay:.1s;}
+  .m2{top:38%;left:0;width:76px;height:76px;border-radius:50%;border:12px solid var(--magenta);animation-delay:.28s;}
+  .m3{top:0;right:2%;width:128px;height:128px;border-radius:58% 42% 55% 45%/50% 60% 40% 50%;background:var(--coral);animation-delay:.46s;}
+  .m4{bottom:6%;left:24%;width:0;height:0;border-left:52px solid transparent;border-right:52px solid transparent;border-bottom:90px solid var(--white);animation-delay:.64s;}
+  .m5{bottom:0;right:10%;width:100px;height:26px;border-radius:4px;background:var(--yellow);animation-delay:.82s;}
+
+  /* MARQUEE */
+  .marquee-wrap{background:var(--yellow);color:var(--ink);overflow:hidden;padding:.8rem 0;
+    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);}
+  .marquee{display:flex;white-space:nowrap;width:max-content;animation:scroll 20s linear infinite;}
+  .marquee span{font-family:var(--font-mono);font-weight:700;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;padding:0 1.4rem;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  .marquee-wrap:hover .marquee{animation-play-state:paused;}
+
+  /* SECTIONS */
+  .section{padding:clamp(4rem,8vw,7rem) clamp(1.5rem,5vw,4rem);max-width:1400px;margin:0 auto;}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:3rem;flex-wrap:wrap;}
+  .section-head .eyebrow{color:var(--magenta);margin-bottom:.75rem;display:block;}
+  .section-head h2{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.01em;}
+
+  /* WORK GRID */
+  .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem;}
+  .work-card{background:var(--white);border-radius:18px;overflow:hidden;border:1.5px solid rgba(27,16,48,.08);
+    opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease,box-shadow .3s ease,border-color .3s ease;}
+  .work-card.visible{opacity:1;transform:translateY(0);}
+  .work-card:hover{box-shadow:0 20px 40px rgba(27,16,48,.12);border-color:var(--ink);transform:translateY(-4px);}
+  .work-swatch{height:180px;position:relative;display:flex;align-items:flex-end;padding:1rem;}
+  .work-swatch .tag{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;
+    background:rgba(27,16,48,.85);color:var(--white);padding:.3rem .7rem;border-radius:999px;}
+  .work-body{padding:1.5rem;}
+  .work-body h3{font-family:var(--font-display);font-size:1.25rem;margin-bottom:.5rem;}
+  .work-body p{font-size:.94rem;color:rgba(27,16,48,.65);margin-bottom:1rem;}
+  .work-link{font-family:var(--font-mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;
+    display:inline-flex;align-items:center;gap:.35rem;border-bottom:1.5px solid var(--ink);padding-bottom:2px;}
+
+  /* ABOUT */
+  .about{background:var(--ink);color:var(--white);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+  .quote{font-family:var(--font-display);font-size:clamp(1.4rem,2.5vw,2.1rem);line-height:1.32;font-weight:500;}
+  .quote span{color:var(--yellow);}
+  .about-bio p{color:rgba(251,250,255,.75);margin-bottom:1.25rem;font-size:1.01rem;}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem;}
+  .skill-tags span{font-family:var(--font-mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;
+    border:1.5px solid rgba(251,250,255,.3);padding:.4rem .85rem;border-radius:999px;}
+
+  /* SERVICES */
+  .services-list{border-top:1.5px solid rgba(27,16,48,.12);}
+  .service-row{display:grid;grid-template-columns:2fr 3fr;gap:2rem;padding:2rem 0;
+    border-bottom:1.5px solid rgba(27,16,48,.12);align-items:baseline;}
+  .service-row h3{font-family:var(--font-display);font-size:1.5rem;font-weight:700;}
+  .service-row p{color:rgba(27,16,48,.65);}
+
+  /* CONTACT */
+  .contact{background:var(--magenta);color:var(--white);text-align:center;}
+  .contact .eyebrow{color:var(--white);}
+  .contact h2{font-family:var(--font-display);font-size:clamp(2.1rem,5vw,3.75rem);font-weight:700;
+    margin:1rem auto 1.25rem;max-width:18ch;}
+  .contact p{max-width:44ch;margin:0 auto 2rem;color:rgba(251,250,255,.85);}
+  .contact .btn-primary{background:var(--ink);color:var(--white);}
+  .contact-links{margin-top:2.5rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;
+    font-family:var(--font-mono);font-size:.82rem;text-transform:uppercase;}
+  .contact-links a{border-bottom:1.5px solid rgba(251,250,255,.5);padding-bottom:2px;}
+
+  footer{padding:2rem clamp(1.5rem,5vw,4rem);display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--font-mono);font-size:.76rem;flex-wrap:wrap;gap:1rem;color:rgba(27,16,48,.6);}
+  footer .foot-links{display:flex;gap:1.25rem;}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .mark-cluster{height:220px;order:-1;}
+    .work-grid{grid-template-columns:repeat(2,1fr);}
+    .about-grid{grid-template-columns:1fr;}
+    .service-row{grid-template-columns:1fr;gap:.5rem;}
+  }
+  @media (max-width:600px){
+    .work-grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .mark-shape{animation:none;opacity:1;transform:none;}
+    .marquee{animation:none;}
+    .work-card{transition:none;opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#" class="brand">
+    <svg width="30" height="30" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+      <circle cx="12" cy="17" r="10" style="fill:var(--yellow)"/>
+      <rect x="14" y="4" width="16" height="16" rx="4" style="fill:var(--magenta)" opacity="0.9"/>
+    </svg>
+    <!-- GANTI: nama/inisial kamu -->
+    [Nama Kamu]
+  </a>
+  <ul class="nav-links">
+    <li><a href="#karya">Karya</a></li>
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#layanan">Layanan</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow hero-eyebrow">Desainer Logo &amp; Identitas Visual</span>
+      <!-- GANTI: headline & tagline kamu -->
+      <h1>Bikin brand yang nggak cuma dilihat — <em>tapi diingat.</em></h1>
+      <p class="lead">Halo, saya <strong>[Nama Kamu]</strong>. Saya bantu bisnis membangun logo dan identitas visual yang tajam, berani, dan gampang dikenali.</p>
+      <div class="hero-ctas">
+        <a href="#karya" class="btn btn-primary">Lihat Karya ↓</a>
+        <a href="#kontak" class="btn btn-ghost">Hubungi Saya</a>
+      </div>
+    </div>
+    <div class="mark-cluster" aria-hidden="true">
+      <div class="mark-shape m1"></div>
+      <div class="mark-shape m2"></div>
+      <div class="mark-shape m3"></div>
+      <div class="mark-shape m4"></div>
+      <div class="mark-shape m5"></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee">
+    <span>DESAIN LOGO • IDENTITAS VISUAL • SISTEM MEREK • PANDUAN MEREK • KEMASAN •</span>
+    <span>DESAIN LOGO • IDENTITAS VISUAL • SISTEM MEREK • PANDUAN MEREK • KEMASAN •</span>
+  </div>
+</div>
+
+<section class="section" id="karya">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Karya Terpilih</span>
+      <h2>Proyek yang pernah saya kerjakan</h2>
+    </div>
+  </div>
+
+  <div class="work-grid">
+    <!-- GANTI: 6 kartu di bawah dengan proyek asli kamu (judul, tag, deskripsi, dan gambar) -->
+    <div class="work-card">
+      <div class="work-swatch" style="background:linear-gradient(135deg,var(--yellow),var(--coral));">
+        <span class="tag">Identitas Visual</span>
+      </div>
+      <div class="work-body">
+        <h3>[Nama Proyek 1]</h3>
+        <p>[Tulis singkat: tantangan brand, solusi desain, dan hasilnya.]</p>
+        <a href="#" class="work-link">Lihat Detail →</a>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-swatch" style="background:linear-gradient(135deg,var(--ink),var(--magenta));">
+        <span class="tag">Logotype</span>
+      </div>
+      <div class="work-body">
+        <h3>[Nama Proyek 2]</h3>
+        <p>[Tulis singkat: tantangan brand, solusi desain, dan hasilnya.]</p>
+        <a href="#" class="work-link">Lihat Detail →</a>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-swatch" style="background:linear-gradient(135deg,var(--coral),var(--magenta));">
+        <span class="tag">Rebranding</span>
+      </div>
+      <div class="work-body">
+        <h3>[Nama Proyek 3]</h3>
+        <p>[Tulis singkat: tantangan brand, solusi desain, dan hasilnya.]</p>
+        <a href="#" class="work-link">Lihat Detail →</a>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-swatch" style="background:linear-gradient(135deg,var(--magenta),var(--yellow));">
+        <span class="tag">Kemasan</span>
+      </div>
+      <div class="work-body">
+        <h3>[Nama Proyek 4]</h3>
+        <p>[Tulis singkat: tantangan brand, solusi desain, dan hasilnya.]</p>
+        <a href="#" class="work-link">Lihat Detail →</a>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-swatch" style="background:linear-gradient(135deg,var(--ink),var(--yellow));">
+        <span class="tag">Panduan Merek</span>
+      </div>
+      <div class="work-body">
+        <h3>[Nama Proyek 5]</h3>
+        <p>[Tulis singkat: tantangan brand, solusi desain, dan hasilnya.]</p>
+        <a href="#" class="work-link">Lihat Detail →</a>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-swatch" style="background:linear-gradient(135deg,var(--coral),var(--ink));">
+        <span class="tag">Media Sosial</span>
+      </div>
+      <div class="work-body">
+        <h3>[Nama Proyek 6]</h3>
+        <p>[Tulis singkat: tantangan brand, solusi desain, dan hasilnya.]</p>
+        <a href="#" class="work-link">Lihat Detail →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="tentang">
+  <div class="section" style="padding-top:0;padding-bottom:0;">
+    <div class="about-grid">
+      <div>
+        <span class="eyebrow" style="color:var(--yellow);">Pendekatan</span>
+        <p class="quote" style="margin-top:1rem;">Desain yang bagus bukan soal <span>dekorasi</span> — tapi soal bikin orang percaya sama brand-mu dalam sekejap.</p>
+      </div>
+      <div class="about-bio">
+        <!-- GANTI: cerita singkat tentang kamu -->
+        <p>[Ceritakan perjalanan kamu sebagai desainer: latar belakang, cara kerja, dan apa yang bikin gaya desainmu beda dari yang lain.]</p>
+        <p>[Sebutkan pengalaman, jumlah klien yang pernah dibantu, atau pencapaian lain yang relevan.]</p>
+        <div class="skill-tags">
+          <span>Logo Design</span>
+          <span>Identitas Visual</span>
+          <span>Tipografi</span>
+          <span>Sistem Warna</span>
+          <span>Brand Guideline</span>
+          <span>Kemasan</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="layanan">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Layanan</span>
+      <h2>Yang bisa saya bantu</h2>
+    </div>
+  </div>
+  <div class="services-list">
+    <div class="service-row">
+      <h3>Desain Logo</h3>
+      <p>Logo yang ringkas, fleksibel, dan gampang dikenali di berbagai media — dari favicon sampai billboard.</p>
+    </div>
+    <div class="service-row">
+      <h3>Identitas Visual</h3>
+      <p>Sistem warna, tipografi, dan elemen visual yang bikin brand-mu konsisten di mana pun tampil.</p>
+    </div>
+    <div class="service-row">
+      <h3>Panduan Merek</h3>
+      <p>Dokumen brand guideline lengkap, supaya identitas visual tetap konsisten di tangan siapa pun.</p>
+    </div>
+    <div class="service-row">
+      <h3>Rebranding</h3>
+      <p>Segarkan tampilan brand lama tanpa kehilangan jati diri yang sudah dikenal orang.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontak">
+  <div class="section" style="padding-bottom:3rem;">
+    <span class="eyebrow">Ayo Ngobrol</span>
+    <h2>Punya brand yang butuh identitas baru?</h2>
+    <p>Ceritakan proyekmu, saya bantu wujudkan jadi identitas visual yang berani dan gampang diingat.</p>
+    <!-- GANTI: alamat email kamu -->
+    <a href="mailto:[email@kamu.com]" class="btn btn-primary">Kirim Email →</a>
+    <div class="contact-links">
+      <!-- GANTI: link sosial media kamu -->
+      <a href="#">[@instagram_kamu]</a>
+      <a href="#">[linkedin.com/in/kamu]</a>
+      <a href="#">[Behance kamu]</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 [Nama Kamu]. Semua hak cipta dilindungi.</span>
+  <div class="foot-links">
+    <a href="#">[@instagram_kamu]</a>
+    <a href="#">[linkedin.com/in/kamu]</a>
+  </div>
+</footer>
+
+<script>
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.15});
+    document.querySelectorAll('.work-card').forEach(function(el){ observer.observe(el); });
+  } else {
+    document.querySelectorAll('.work-card').forEach(function(el){ el.classList.add('visible'); });
+  }
+</script>
+
+</body>
+</html>
